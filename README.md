@@ -1,60 +1,45 @@
-# Week 4 – Scheduled Logging (Looped Logging with Delay)
+# Week 5 – Network Connectivity Monitoring
 
 ## Objective
 
-Enhance your existing logging script by introducing **automation**.  
-Instead of logging system info once per execution, you will now log **multiple times automatically**, with a delay between each log.
+Expand your system monitor by adding **network availability checks**.  
+You will now log not only CPU/memory/disk usage, but also **whether the system can reach the internet**.
 
 ---
 
 ## Tasks
 
-1. Collect system resource usage:
-   - Timestamp
-   - CPU (%)
-   - Memory (%)
-   - Disk (%)
-
-2. Write each log entry to `log.csv` in the same format as Week 3.
-
-3. Add a loop to:
-   - Repeat the logging process **5 times**
-   - Wait **10 seconds** between each entry
-
-4. Each run of the script should add **5 new rows** to `log.csv`.
+1. Use `subprocess` to ping `8.8.8.8` (Google DNS).
+2. Record the result:
+   - `Ping_Status`: either `"UP"` or `"DOWN"`
+   - `Ping_ms`: ping response time in milliseconds (or `-1` if failed)
+3. Combine this with your previous log fields:
+   - Timestamp, CPU, Memory, Disk, Ping_Status, Ping_ms
+4. Append 5 log entries with a 10-second delay between each.
 
 ---
 
-## Tools to Use
-
-- `psutil` for system info  
-- `datetime` for timestamps  
-- `csv` module for writing  
-- `time.sleep()` for delays  
-- `for` loop to repeat logging
-
----
-
-## Example Output in `log.csv`
-Timestamp,CPU,Memory,Disk
-2025-09-21 14:00:01,18.2,40.3,58.7
-2025-09-21 14:00:11,20.4,42.5,58.9
-2025-09-21 14:00:21,21.1,43.8,59.0
+## Example `log.csv` output
+Timestamp,CPU,Memory,Disk,Ping_Status,Ping_ms
+2025-09-21 14:00:01,18.2,40.3,58.7,UP,21.3
+2025-09-21 14:00:11,20.4,42.5,58.9,UP,22.1
+2025-09-21 14:00:21,21.1,43.8,59.0,DOWN,-1
 …
 ---
 
 ## Submission Checklist
 
-- [ ] `main.py` includes loop and delay logic  
-- [ ] `log.csv` contains at least 5 new entries  
-- [ ] Code committed and pushed to GitHub  
-- [ ] Screenshot of either terminal or `log.csv` included in the repo
+- [ ] `main.py` contains ping function and parsing logic  
+- [ ] `log.csv` contains 5 entries including ping status  
+- [ ] Screenshot of either terminal or CSV file  
+- [ ] Code pushed to GitHub repo
 
 ---
 
-## Suggested Commit Message
+## Copilot Prompt (for help)
 
-```bash
-git add .
-git commit -m "Add scheduled logging (Week 4)"
-git push
+> “Ping 8.8.8.8 in Python and extract the response time using subprocess”
+
+---
+
+Let your instructor know if you're using Windows – ping syntax may differ!
